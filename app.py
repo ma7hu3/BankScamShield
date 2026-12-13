@@ -4,6 +4,7 @@ from html import escape
 from flask import Flask, jsonify, render_template, request
 
 from bankscammerscanner.crew import BankScamShieldCrew
+from bankscammerscanner.verdict import parse_risk_level
 from database import get_history, init_db, log_scan
 
 app = Flask(__name__)
@@ -67,12 +68,7 @@ def analyze():
 
         # 4. Process the final recommendation into structured parts
         # Extract RISK LEVEL line
-        risk_label = "Low Risk/Suspicious"
-        for line in raw_text.splitlines():
-            if line.strip().upper().startswith("RISK LEVEL:"):
-                if "HIGH" in line.upper():
-                    risk_label = "High Risk"
-                break
+        risk_label = "High Risk" if parse_risk_level(raw_text) == "HIGH" else "Low Risk/Suspicious"
 
         stripped = raw_text
         if "RISK LEVEL:" in raw_text.upper():
