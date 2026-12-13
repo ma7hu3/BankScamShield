@@ -1,8 +1,7 @@
 [project]
 name = "bankscammerscanner"
 version = "0.1.0"
-description = "BankScammerScanner using crewAI"
-authors = [{ name = "Your Name", email = "you@example.com" }]
+description = "Multi-agent scam message detection for Singapore banking customers"
 requires-python = ">=3.10,<3.14"
 dependencies = [
     "crewai[google-genai,litellm,tools]==1.10.1",
@@ -12,10 +11,6 @@ dependencies = [
 [project.scripts]
 bankscammerscanner = "bankscammerscanner.main:run"
 run_crew = "bankscammerscanner.main:run"
-train = "bankscammerscanner.main:train"
-replay = "bankscammerscanner.main:replay"
-test = "bankscammerscanner.main:test"
-run_with_trigger = "bankscammerscanner.main:run_with_trigger"
 
 [build-system]
 requires = ["hatchling"]
@@ -23,3 +18,16 @@ build-backend = "hatchling.build"
 
 [tool.crewai]
 type = "crew"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120

@@ -1,9 +1,22 @@
 import time
-from flask import Flask, render_template, request, jsonify
+from html import escape
+
+from flask import Flask, jsonify, render_template, request
+
 from bankscammerscanner.crew import BankScamShieldCrew
-from database import init_db, log_scan, get_history
+from database import get_history, init_db, log_scan
 
 app = Flask(__name__)
+
+
+# LLM output echoes the attacker-controlled message, so it must be escaped before it becomes HTML.
+def to_html_bullets(text):
+    return "".join(f"<li>{escape(b.strip())}</li>" for b in text.split("- ") if b.strip())
+
+
+def to_html_paragraphs(text):
+    return "".join(f"<p>{escape(line.strip())}</p>" for line in text.splitlines() if line.strip())
+
 
 # Initialize the database once when the server starts
 init_db()
@@ -70,18 +83,8 @@ def analyze():
         analysis_part = parts[0].replace("ANALYSIS:", "").strip()
         actions_part = parts[1].strip() if len(parts) > 1 else "No specific actions provided."
 
-        # Helper function for HTML formatting
-        def to_html_bullets(text):
-            bullets = text.split("- ")
-            return "".join([f"<li>{b.strip()}</li>" for b in bullets if b.strip()])
-
         analysis_html = to_html_bullets(analysis_part)
         actions_html = to_html_bullets(actions_part)
-
-        # Convert agent raw text to paragraphs
-        def to_html_paragraphs(text):
-            lines = [l.strip() for l in text.strip().splitlines() if l.strip()]
-            return "".join([f"<p>{l}</p>" for l in lines])
 
         # 5. Persistence Layer (SQLite Logging)
         log_scan(sender_id, msg_content, risk_label, raw_text)
@@ -97,9 +100,9 @@ def analyze():
             "history": get_history()
         })
 
-    except Exception as e:
-        print(f"Error during analysis: {e}") # Helpful for debugging in terminal
-        return jsonify({"status": "error", "message": str(e)})
+    except Exception:
+        app.logger.exception("Error during analysis")
+        return jsonify({"status": "error", "message": "Analysis failed. Please try again."}), 500
 
 if __name__ == '__main__':
     app.run(debug=True, port=5000)

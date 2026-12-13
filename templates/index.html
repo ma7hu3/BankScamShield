@@ -192,13 +192,13 @@
                 btn.dataset.analysis = item[4] || '';
                 btn.addEventListener('click', () => viewMessage(btn.dataset.sender, btn.dataset.message, btn.dataset.analysis));
 
-                row.innerHTML = `
-                    <td class="font-monospace">${item[0]}</td>
-                    <td class="${riskClass}">${item[1]}</td>
-                    <td class="small text-muted">${item[2]}</td>
-                    <td></td>
-                `;
-                row.lastElementChild.appendChild(btn);
+                // textContent, not innerHTML: sender IDs are user-supplied and shown to every visitor.
+                [[item[0], 'font-monospace'], [item[1], riskClass], [item[2], 'small text-muted']].forEach(([text, cls]) => {
+                    const td = row.insertCell();
+                    td.className = cls;
+                    td.textContent = text;
+                });
+                row.insertCell().appendChild(btn);
                 historyBody.appendChild(row);
             });
         }
@@ -230,7 +230,9 @@
                 });
 
                 const data = await response.json();
-                
+                // Never fall through to the green "Low Risk" badge when the scan itself failed.
+                if (data.status !== 'success') throw new Error(data.message || 'Analysis failed');
+
                 document.getElementById('loading').style.display = 'none';
                 document.getElementById('result-panel').style.display = 'block';
 

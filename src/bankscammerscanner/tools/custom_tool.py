@@ -1,7 +1,10 @@
-from crewai.tools import BaseTool
-from typing import Type
-from pydantic import BaseModel, Field
+import ipaddress
 import re
+from urllib.parse import urlparse
+
+from crewai.tools import BaseTool
+from pydantic import BaseModel, Field
+
 
 # 1. Define the "Schema" (What the tool expects to receive)
 class SSIRCheckerInput(BaseModel):
@@ -19,7 +22,7 @@ class SGSSIRChecker(BaseTool):
         Use this when you have a phone number or alphanumeric name (e.g., +65... or 'DBS').
         """
     )
-    args_schema: Type[BaseModel] = SSIRCheckerInput
+    args_schema: type[BaseModel] = SSIRCheckerInput
 
     def _run(self, sender_id: str) -> str:
         clean_id = sender_id.replace(" ", "").replace("-", "")
@@ -31,8 +34,7 @@ class SGSSIRChecker(BaseTool):
         if re.match(sg_mobile_pattern, clean_id):
             return "NOTICE: Personal Singapore mobile number used as sender. If the message claims to be from a bank or financial institution, this is a spoofing attempt. Non-financial businesses (clinics, shops, etc.) may legitimately use personal numbers."
         if re.match(foreign_mobile_pattern, clean_id):
-            country_code = clean_id[1:3]
-            return f"WARNING: Foreign mobile number (+{country_code}...) contacting about Singapore financial matters. Legitimate Singapore banks never contact customers from foreign numbers."
+            return f"WARNING: Foreign mobile number ({clean_id}) contacting about Singapore financial matters. Legitimate Singapore banks never contact customers from foreign numbers."
         if len(sender_id) > 11 and not sender_id.startswith('+'):
             return "SUSPICIOUS: The Sender ID is unusually long for a registered corporate alpha-tag."
 
@@ -50,34 +52,57 @@ class URLTechnicalAnalyser(BaseTool):
         "suspicious domain extensions, or raw IP addresses."
     )
 
-    args_schema: Type[BaseModel] = URLAnalyserInput
+    args_schema: type[BaseModel] = URLAnalyserInput
 
     def _run(self, url: str) -> str:
-            url_lower = url.lower()
-            suspicious_tlds = ['.xyz', '.top', '.site', '.click', '.info', '.zip']
+        host = _hostname(url)
+        if not host:
+            return f"Technical Check: could not parse a hostname from {url!r}."
 
-            # Check for consumer messaging apps — banks never use these officially
-            if 'wa.me' in url_lower or 'whatsapp.com' in url_lower:
-                return "WARNING: WhatsApp contact link detected. Legitimate banks never use WhatsApp as an official contact channel."
-            if 'weixin.com' in url_lower or 'wechat.com' in url_lower:
-                return "WARNING: WeChat contact link detected. Legitimate banks never use WeChat as an official contact channel."
-            if 't.me' in url_lower or 'telegram.me' in url_lower:
-                return "WARNING: Telegram link detected. Legitimate banks never use Telegram as an official contact channel."
+        # Consumer messaging apps: banks never use these as official channels.
+        for domains, app in MESSAGING_APPS:
+            if any(_on_domain(host, d) for d in domains):
+                return f"WARNING: {app} contact link detected. Legitimate banks never use {app} as an official contact channel."
 
-            # Check for suspicious TLDs
-            if any(tld in url_lower for tld in suspicious_tlds):
-                return f"HIGH RISK: Suspicious domain extension detected in {url}."
+        try:
+            ipaddress.ip_address(host)
+            return "CRITICAL: Link uses a raw IP address. This is a definitive hallmark of a scam site."
+        except ValueError:
+            pass
 
-            # Check for Bank Typosquatting
-            banks = {"dbs": "dbs.com.sg", "ocbc": "ocbc.com", "uob": "uobgroup.com"}
-            for bank, official in banks.items():
-                if bank in url_lower and official not in url_lower:
-                    return f"PHISHING ALERT: URL contains '{bank}' but is not the official domain '{official}'."
+        if host.endswith(SUSPICIOUS_TLDS):
+            return f"HIGH RISK: Suspicious domain extension detected in {url}."
 
-            # Check for Raw IP Address
-            if re.match(r'https?://\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}', url_lower):
-                return "CRITICAL: Link uses a raw IP address. This is a definitive hallmark of a scam site."
+        # Typosquatting: a bank's name in the hostname (allowing digit-for-letter swaps) on a non-official domain.
+        tokens = re.split(r"[.\-]", host.translate(LOOKALIKE_DIGITS))
+        for bank, officials in BANK_DOMAINS.items():
+            if any(t.startswith(bank) for t in tokens) and not any(_on_domain(host, d) for d in officials):
+                return f"PHISHING ALERT: URL contains '{bank}' but is not an official domain ({', '.join(officials)})."
 
-            return "Technical Check: URL structure appears standard."
+        return "Technical Check: URL structure appears standard."
 
-# Repeat similar structure for URL_Deep_Link_Analyzer...
+
+SUSPICIOUS_TLDS = (".xyz", ".top", ".site", ".click", ".info", ".zip")
+MESSAGING_APPS = [
+    (("wa.me", "whatsapp.com"), "WhatsApp"),
+    (("weixin.com", "wechat.com"), "WeChat"),
+    (("t.me", "telegram.me"), "Telegram"),
+]
+BANK_DOMAINS = {
+    "dbs": ("dbs.com.sg", "dbs.com"),
+    "ocbc": ("ocbc.com",),
+    "uob": ("uobgroup.com", "uob.com.sg"),
+}
+LOOKALIKE_DIGITS = str.maketrans("0135", "oles")
+
+
+def _hostname(url: str) -> str:
+    url = url.strip()
+    if "://" not in url:
+        url = "http://" + url  # SMS links often omit the scheme
+    return (urlparse(url).hostname or "").rstrip(".")
+
+
+def _on_domain(host: str, domain: str) -> bool:
+    return host == domain or host.endswith("." + domain)
+

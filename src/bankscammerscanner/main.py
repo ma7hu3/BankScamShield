@@ -1,7 +1,6 @@
 #!/usr/bin/env python
-import sys
 import warnings
-from datetime import datetime
+
 # Note: Ensure the import matches your actual project folder name
 from bankscammerscanner.crew import BankScamShieldCrew
 
@@ -21,49 +20,13 @@ def run():
     inputs = {
         'message_text': msg,
         'sender_id': sender if sender else "Unknown",
-        'current_year': str(datetime.now().year)
     }
 
-    try:
-        # Kickoff the crew and get the result
-        result = BankScamShieldCrew().crew().kickoff(inputs=inputs)
-        
-        print("\n\n" + "="*30)
-        print("FINAL SECURITY BRIEFING")
-        print("="*30 + "\n")
-        print(result)
-        
-    except Exception as e:
-        print(f"Error: {e}")
-
-def train():
-    """
-    (Optional) Not required for your weekend project.
-    """
-    print("Training mode is not configured for this project version.")
-
-def replay():
-    """
-    (Optional) Not required for your weekend project.
-    """
-    print("Replay mode is not configured for this project version.")
-
-def test():
-    """
-    (Optional) Not required for your weekend project.
-    """
-    print("Test mode is not configured for this project version.")
+    result = BankScamShieldCrew().crew().kickoff(inputs=inputs)
+    print("\n\n" + "=" * 30)
+    print("FINAL SECURITY BRIEFING")
+    print("=" * 30 + "\n")
+    print(result)
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1:
-        # If you run 'crewai run', it usually defaults to calling run()
-        if sys.argv[1] == "train":
-            train()
-        elif sys.argv[1] == "replay":
-            replay()
-        elif sys.argv[1] == "test":
-            test()
-        else:
-            run()
-    else:
-        run()
+    run()
