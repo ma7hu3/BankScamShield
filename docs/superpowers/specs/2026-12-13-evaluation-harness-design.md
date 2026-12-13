@@ -4,7 +4,7 @@ Date: 2026-12-13 · Status: draft for approval
 
 ## Why
 
-BankScamShield currently has no measured accuracy. Interview feedback on this project (Cyber Sierra, Oct 2026) asked for exactly that: *which metrics, why, and how the model stacked up against other options.* Phase 1 builds a repeatable harness that answers this on held-out data. The numbers feed the January catch-up and the AIAP interview, and they are the baseline for Phase 2 (fine-tuning).
+BankScamShield currently has no measured accuracy. Anyone judging a scam detector will ask the same three things: *which metrics, why, and how the model stacks up against other options.* Phase 1 builds a repeatable harness that answers this on held-out data. The numbers are the baseline for Phase 2 (fine-tuning).
 
 ## Goals
 
@@ -155,9 +155,9 @@ Unit tests with no network: metrics against hand-computed cases, bootstrap shape
 
 ## Approaches considered
 
-1. **Plain Python + scikit-learn metrics (chosen).** Small, every number traceable to code you can explain line by line in an interview, and no new framework to learn.
+1. **Plain Python + scikit-learn metrics (chosen).** Small, every number traceable to code you can explain line by line, and no new framework to learn.
 2. **An eval framework (promptfoo, Inspect, DeepEval).** Built-in runners and dashboards, but the framework is aimed at prompt-level LLM tests, fits the non-LLM baselines awkwardly, and hides the metric code you need to be able to defend.
-3. **Notebook only.** Fast to start, but not repeatable or resumable, and it weakens the "reproducible pipeline" signal AIAP looks for.
+3. **Notebook only.** Fast to start, but not repeatable or resumable, and it isn't a reproducible pipeline.
 
 ## Left to the builder
 
