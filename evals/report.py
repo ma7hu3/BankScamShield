@@ -229,7 +229,7 @@ def main() -> None:
     try:
         out += ["## Singapore slice", "", _table("sg")[0], ""]
     except ValueError as e:
-        out += ["## Singapore slice", "", f"_SG slice pending verification: {e}._", ""]
+        out += ["## Singapore slice", "", f"_Pending verification: {str(e).count('sg-')} rows not yet checked (see `evals/data/SG_SLICE.md`)._", ""]
     out += ["## Prompt-injection slice (all scams)", "", _table("adversarial")[0], ""]
 
     if done300:
