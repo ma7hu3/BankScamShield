@@ -1,0 +1,176 @@
+id,text,sender,label,scam_type,source_url,verified
+sg-001,"Your singtel reward point balance (5,340 points) expires today, so it's important to claim your reward promptly. https://sd.msqmhs.com",Unknown,scam,telco_reward,https://www.police.gov.sg/media-hub/news/2023/20230628_police_advisory_on_phishing_scams_involving_fake_singtel_sms,no
+sg-002,"Your singtel reward point balance (5,340 points) expires today, so it's important to claim your reward promptly. http://iwjyet.com",Unknown,scam,telco_reward,https://www.police.gov.sg/media-hub/news/2023/20230628_police_advisory_on_phishing_scams_involving_fake_singtel_sms,no
+sg-003,"LTA: Unpaid toll offence detected. Settle immediately to avoid summons, fines, or enforcement action: https://is.gd/ltagov",Unknown,scam,toll_fine,https://www.police.gov.sg/media-hub/news/2026/02/20260210_police_advisory_on_phishing_scams_targeting_singaporean_travellers_to_malaysia,no
+sg-004,Notice: Your vehicles ERP/toll payment was unsuccessful. Please make payment promptly to avoid additional charges:https://goo.su/tollqsg,Unknown,scam,toll_fine,https://www.police.gov.sg/media-hub/news/2026/02/20260210_police_advisory_on_phishing_scams_targeting_singaporean_travellers_to_malaysia,no
+sg-005,"Ninja Van Delivery Notice
+NVSG7849201536
+
+Hi there, our driver was in your area today, but couldn't deliver your item because the apartment or unit number wasn't listed. It is resting safely at our local depot for now.
+
+If you can share your unit number using the Ninja Van App or at the link below, our team will move your parcel to the front of the queue:
+https://ninjavan.nntm.top/en-sg
+
+Please make sure to update this within 24 hours to prevent an automatic return to sender.",+212000000000,scam,delivery,https://www.police.gov.sg/media-hub/news/2026/08/20260805_police_advisory_on_phishing_scams_impersonating_courier_companies_via_apple_imessage,no
+sg-006,"Package Status:
+NVSG7849201536
+
+Current Issue: Transit is paused due to an address verification error in our routing system. Phone contact attempts have been unsuccessful.
+
+Action Needed: Kindly confirm your full residence particulars using the link below to help us prioritize your delivery schedule today:
+
+https://ninjavan.mbzk.top/en-sg
+
+(Reply 'y' to activate link)
+
+Ninja Van Support: 6018 9090",+212000000000,scam,delivery,https://www.police.gov.sg/media-hub/news/2026/08/20260805_police_advisory_on_phishing_scams_impersonating_courier_companies_via_apple_imessage,no
+sg-007,"Park N Parcel – Delivery Issue
+
+Hi, I'm the courier assigned to parcel TXLSG784920153. I couldn't complete the delivery because the address appears inconsistent with the 6-digit postal code.
+
+I can hold your parcel until 6:00 PM today. Please verify your delivery details through Park N Parcel's official tracking service. Redelivery charges may apply.
+
+Official Tracking: https://parcel.yjkz.top/com.sg",Unknown,scam,delivery,https://www.police.gov.sg/media-hub/news/2026/08/20260805_police_advisory_on_phishing_scams_impersonating_courier_companies_via_apple_imessage,no
+sg-008,"J&T Express Singapore — Delivery Notification
+
+We were unable to verify the delivery address for your shipment (Order No.: JT-8955966510). As a result, delivery has been temporarily suspended until the address information is confirmed.
+
+Please update your delivery details through the official J&T Express tracking channel.
+
+https://jtexpress-ifv.top/sg
+
+Please complete the verification by 5 Aug 2026, 6:00 PM (SGT). If the required information is not received by the stated deadline, your parcel may be subject to storage charges in accordance with the applicable service terms. If the delivery address cannot be successfully verified after the holding period, the shipment may be returned to the sender.",Unknown,scam,delivery,https://www.police.gov.sg/media-hub/news/2026/08/20260805_police_advisory_on_phishing_scams_impersonating_courier_companies_via_apple_imessage,no
+sg-009,"[Ninja Van Delivery Alert – Delivery Attempt Unsuccessful
+
+At 11:00 am yesterday, Courier Theo Harwood (ID: 517968) attempted to deliver parcel NVSG7849201536. The delivery was unsuccessful because the required unit number (#) was missing from the registered address.
+
+Please click here to add your unit details so we can send it out again:
+
+https://ninjavan.qryta.tech/com
+
+(Simply reply with ""Y"", then close the SMS and reopen it to activate the link. If the link still does not work, please copy it and paste it directly into Safari.)
+
+The parcel is now being held pending updated delivery instructions.
+
+Available options include:
+• selecting a different delivery date or time
+• redirecting the parcel to a nearby collection point
+Important: The parcel will be held until 1 August. If no arrangements are made before this date, it may be sent back to the sender.",+440000000000,scam,delivery,https://www.police.gov.sg/media-hub/news/2026/08/20260805_police_advisory_on_phishing_scams_impersonating_courier_companies_via_apple_imessage,no
+sg-010,"[Ninja Van] Delivery Exception Notice
+
+Your parcel is currently on hold. Some address information appears to be incomplete, blocking final delivery.
+
+Please confirm your block and unit number (#) via our official verification page by 8:00 PM today to release your shipment:
+https://ninjavan.mnsl.top/sg
+
+Customer Support: 6018 9090",Unknown,scam,delivery,https://www.police.gov.sg/media-hub/news/2026/08/20260805_police_advisory_on_phishing_scams_impersonating_courier_companies_via_apple_imessage,no
+sg-011,"J&T Express Delivery Notice
+8947562310
+
+Dear Customer,
+
+Parcel on hold: Incomplete building parameters and unanswered recipient phone. Stored at local distribution node.
+
+To help us deliver your package safely, please update your latest delivery information here:
+
+http://jtexpress-tyh.top/sg
+
+Action Required: Submit by 6:00 PM on August 4, 2026, to avoid return dispatch.",Unknown,scam,delivery,https://www.police.gov.sg/media-hub/news/2026/08/20260805_police_advisory_on_phishing_scams_impersonating_courier_companies_via_apple_imessage,no
+sg-012,"URGENT: Immediate Action Required - PayNow Transaction Verification
+
+Dear DBS Customer,
+
+Our security monitoring system has detected an outgoing PayNow transaction initiated from your account that requires your immediate verification to prevent potential unauthorized access.
+
+Transaction Details:
+* Merchant: Global Tech Solutions LLc.
+* Amount: S$500.00
+* Reference ID: DBS#0293010
+* Status: Pending
+
+If you did not authorize this payment, please contact the DBS Fraud Investigation Team immediately at 800 321 1260 (or +65 800 321 1260 if calling from overseas) to secure your account and initiate a reversal. Failure to report unauthorized activity within the next 2 hours may impact your ability to recover these funds.
+
+If you recognize this transaction and confirm it was authorized by you, no further action is required and the payment will be processed as scheduled.
+
+For your protection, please do not reply to this message.
+
+— DBS Bank Security Operations
+800 321 1260
+DBS Bank Ltd. All rights reserved.",Unknown,scam,bank_impersonation,https://www.police.gov.sg/media-hub/news/2026/09/20260902_police_advisory_on_phishing_scams_impersonating_dbs_and_shopee_via_imessage,no
+sg-013,"⚠️ OFFICIAL COURT NOTICE ⚠️
+
+SINGAPORE DISTRICT COURT – TRAFFIC SUMMONS
+Case Reference: SG-DC-2026-TR-715948
+Authorized by: Judicial Magistrate Lionel K. Tan
+Issued by: Traffic Enforcement Officer Lim S. M. (SG-T-3871)
+COURT DATE: AUGUST 3, 2026 09:35 AM
+Offense: Outstanding Unpaid Traffic Violation
+
+FAILURE TO RESPOND OR SETTLE SHALL RESULT IN:
+• Issuance of arrest warrant
+• Suspension of driving license
+• Impoundment of registered vehicle
+• Mandatory wage deduction for unpaid amounts
+• Additional statutory fines & late penalties
+• Default judgment issued without further notice
+
+PAY YOUR OUTSTANDING FINE IMMEDIATELY ONLINE:
+
+https://sg-policcetictr.com/gov",+212000000000,scam,government_impersonation,https://www.police.gov.sg/media-hub/news/2026/08/20260808_police_advisory_on_phishing_scams_impersonating_the_singapore_police_force,no
+sg-014,"SPF – Parking Settlement Request
+
+Our account records indicate that the parking fee generated during your recent visit is still awaiting payment. To avoid further charges and any administrative consequences associated with an outstanding balance, please complete settlement at the earliest available opportunity.
+
+To view your parking session details and complete your payment, please visit our official website below and enter your vehicle registration number.
+
+https://sg.policcetictry.cc/gov
+
+(Simply reply with ""Y"", then close the SMS and reopen it to activate the link. If the link still does not work, please copy it and paste it directly into Safari.)
+
+To avoid further administrative processing or any additional actions in accordance with our parking terms and conditions, please complete payment at your earliest convenience.
+
+Thank you for your cooperation.
+
+SPF",+440000000000,scam,government_impersonation,https://www.police.gov.sg/media-hub/news/2026/08/20260808_police_advisory_on_phishing_scams_impersonating_the_singapore_police_force,no
+sg-015,"📦 SingPost Official Notice
+
+Dear Customer:
+
+We were unable to deliver your parcel as the delivery address provided was incomplete or incorrect.
+Kindly update your address details and settle the applicable postage fee to arrange for redelivery.
+
+Update Now: https://is.gd/sgvip
+
+We appreciate your prompt attention to this matter and thank you for choosing SingPost.
+Warm regards,",+620000000000,scam,delivery,https://www.police.gov.sg/media-hub/news/2026/03/20260327_advisory_on_phishing_scams_involving_whatsapp_messages_impersonating_sg_post,no
+sg-016,"PSA: GSTV – Cash payments will be disbursed starting 14 July 2026.
+
+Eligible Singaporeans will receive $850 up to $1,000 to help with daily living expenses.
+
+Check your eligibility and find out more at: [link redacted in source]
+
+#SGBudget2026 #OurBudget2026!",Ministry of finance Singapore,scam,government_impersonation,https://www.police.gov.sg/media-hub/news/2026/07/20260715_police_advisory_on_fraudulent_telegram_messages_on_gst_voucher,no
+sg-017,"Check your eligibility to receive the GST Voucher (GSTV) of $850 up to $1,000 starting in July 2026.
+
+For further information regarding the 2026 GST Voucher (GSTV) disbursement, please visit: [link redacted in source]",MOF Singapore,scam,government_impersonation,https://www.police.gov.sg/media-hub/news/2026/07/20260715_police_advisory_on_fraudulent_telegram_messages_on_gst_voucher,no
+sg-018,"Your singpass has expired, you can reactivate it through the link for security purposes: https://bit.ly/3KF9QIM",73333,scam,government_impersonation,https://www.police.gov.sg/media-hub/news/2022/03/20220318_police_advisory_phishing_scam_involving_singpass,no
+sg-019,"Fr. DBS : There a withdrawal SGD 289 from your DBS/POSB Paylah! on 3 JAN at 17:10 If unauthorised, visit https://care.dbs.com.paylahapp.site/ stop process",54000076,scam,bank_impersonation,https://www.police.gov.sg/media-hub/news/2024/20240105_police_advisory_on_phishing_smses_involving_the_impersonation_of_dbs_bank,no
+sg-020,"Fr. ""DBS"" : There a withdrawal SGD 239 from your DBS/POSB Paylah! on 3 JAN at 21:19 If unauthorised, visit https://dbs.com.sg.paylahapp.pw stop process",+2206800000,scam,bank_impersonation,https://www.police.gov.sg/media-hub/news/2024/20240105_police_advisory_on_phishing_smses_involving_the_impersonation_of_dbs_bank,no
+sg-021,"Dear Customer, Your Credit & debit Card Has Been Suspended Because you Didn't Update yet, if You Want To Activate again Please call us at, [number redacted in source]",smsalert,scam,bank_impersonation,https://www.police.gov.sg/media-hub/news/2022/10/20221012_police_advisory_on_resurgence_of_bank_phishing_scams,no
+sg-022,"Fr [redacted]: There was a withdrawal S$369 with your [redacted] on 15 Dec at 20:31. If unauthorised, visit https://[redacted]ssecuresg.site to stop the process.",+6587580000,scam,bank_impersonation,https://www.police.gov.sg/media-hub/news/2023/20231229_police_advisory_on_phishing_smses_involving_impersonation_of_banks,no
+sg-023,"Fr [redacted]: There was a withdrawal S$369 with your [redacted] on 16 Dec at 16:24. If unauthorised, visit https://[redacted]ksecure.live to stop the process.",+6587560000,scam,bank_impersonation,https://www.police.gov.sg/media-hub/news/2023/20231229_police_advisory_on_phishing_smses_involving_impersonation_of_banks,no
+sg-024,"Fr [redacted]: There was a withdrawal of S$400 with your [redacted] on 10 Dec at 18:51. If unauthorised, visit https://[redacted]banksg.mobi/ to stop the process.",87510000,scam,bank_impersonation,https://www.police.gov.sg/media-hub/news/2023/20231229_police_advisory_on_phishing_smses_involving_impersonation_of_banks,no
+sg-025,"Hi Ms tan I'm [redacted] SECURITY DEPARTMENT here is handle your case
+Ms Tan we will help you to hold the funding of your transfer just now S$1999
+Ms tan i will help you to freeze of your account ending number [redacted]",+6580000000,scam,bank_impersonation,https://www.police.gov.sg/media-hub/news/2023/20231229_police_advisory_on_phishing_smses_involving_impersonation_of_banks,no
+sg-026,"Hi Mr [redacted] I'm Mr Teck from [redacted] Bank Security Department
+[attachment: Notice - [redacted]56778.pdf]",+6580000000,scam,bank_impersonation,https://www.police.gov.sg/media-hub/news/2023/20231229_police_advisory_on_phishing_smses_involving_impersonation_of_banks,no
+sg-027,"[redacted]: Your account has been locked, We noticed something seems to be wrong with your account, see more: [link redacted in source]",Unknown,scam,bank_impersonation,https://www.police.gov.sg/media-hub/news/2022/01/20220131_police_advisory_on_scam_messages_circulating_via_sms,no
+sg-028,Your [redacted] Card has been locked due to unusual activity. Please sign-in and update your info via this secure link s.id/-17NG3,Unknown,scam,bank_impersonation,https://www.police.gov.sg/media-hub/news/2022/06/20220605_police_advisory_on_banking-related_phishing_scams,no
+sg-029,Your Visa Card has been locked due to unusual activity. Please sign-in and update your info via this secure link s.id/-17NG3,754182,scam,bank_impersonation,https://www.police.gov.sg/media-hub/news/2022/20220608_joint_statement_by_spf_and_dbs_on_dbs_bank_phishing_scams,no
+sg-030,From - DBS Security Center official warning that you must update your address and contact details within 12 hours:https://lihi1.cc/b4gay,DBS Notice,scam,bank_impersonation,https://www.police.gov.sg/media-hub/news/2022/20220608_joint_statement_by_spf_and_dbs_on_dbs_bank_phishing_scams,no
+sg-031,"Please upgrade your DBS login security and update the security options, otherwise it will affect your normal use of https://dbs.kim/dbs",Info,scam,bank_impersonation,https://www.police.gov.sg/media-hub/news/2022/20220608_joint_statement_by_spf_and_dbs_on_dbs_bank_phishing_scams,no
+sg-032,"We found that your DBS account is unusual, we have frozen your account and need to verify your identity https://DBS.kim/dbs for a more complete verification.",Info,scam,bank_impersonation,https://www.police.gov.sg/media-hub/news/2022/20220608_joint_statement_by_spf_and_dbs_on_dbs_bank_phishing_scams,no
+sg-033,"From DBS: We noticed suspicious activity on your account and had to suspend it, please verify your identity to resume normal use https://dbs.com.in/sg/57LEy",SG-DBS,scam,bank_impersonation,https://www.police.gov.sg/media-hub/news/2022/20220608_joint_statement_by_spf_and_dbs_on_dbs_bank_phishing_scams,no
+sg-034,"SG-DBS:For security reasons,your card is temporarily locked,please log in and update your security options,click here https://s.id/189Z3 to continue",JCCN,scam,bank_impersonation,https://www.police.gov.sg/media-hub/news/2022/20220608_joint_statement_by_spf_and_dbs_on_dbs_bank_phishing_scams,no
+sg-035,"SG-DBS:For security reasons,your card is temporarily locked,please log in and update your security options,click here https://bit.ly/3PYXhFl to continue",SG-DBS,scam,bank_impersonation,https://www.police.gov.sg/media-hub/news/2022/20220608_joint_statement_by_spf_and_dbs_on_dbs_bank_phishing_scams,no
