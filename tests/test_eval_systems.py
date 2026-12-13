@@ -6,6 +6,8 @@ from evals.data import Message
 from evals.prices import cost_usd
 from evals.systems import RateLimited, tfidf
 from evals.systems import crew as crew_mod
+from evals.systems import jev as jev_mod
+from evals.systems.jev_questions import QUESTIONS, decide
 from evals.systems.rules import RulesSystem, extract_urls
 
 
@@ -101,3 +103,56 @@ def test_crew_retries_tool_use_failed_like_the_app(monkeypatch):
     calls = patch_crew(monkeypatch, RuntimeError("tool_use_failed"), FakeCrewResult("RISK LEVEL: LOW"))
     pred = crew_mod.CrewSystem(HAIKU, "crew_haiku", True).predict("hi", "DBS")
     assert pred.is_scam is False and len(calls) == 2
+
+
+# --- Jev (TypeSafe client mocked, no network) ---
+
+LOW = dict.fromkeys(QUESTIONS, 0.1)
+
+
+@pytest.mark.parametrize(("overrides", "expected"), [
+    ({"asks_credentials": 0.9}, True),
+    ({"moves_off_platform": 0.8}, True),
+    ({"impersonates_org": 0.9, "asks_action": 0.9}, True),
+    ({"offers_money": 0.9, "asks_action": 0.9}, True),
+    ({"urgency": 0.9, "asks_action": 0.9, "known_promo": 0.9}, False),
+    ({}, False),
+    ({"impersonates_org": 0.5}, True),  # unsure on a strong signal: recall-first
+    ({"urgency": 0.5, "asks_action": 0.9}, False),
+])
+def test_jev_truth_table(overrides, expected):
+    assert decide({**LOW, **overrides}) is expected
+
+
+class FakeClient:
+    def __init__(self, *a, **k):
+        self.calls = []
+
+    def system_one(self, state, questions, model=None):
+        self.calls.append({"state": state, "model": model, "questions": questions})
+        answers = {q: SimpleNamespace(noul=0.95 if q == "asks_credentials" else 0.05) for q in questions}
+        return SimpleNamespace(nouls=answers, usage=SimpleNamespace(billing_units=500, input_tokens=480))
+
+
+def test_jev_predict_stores_features_and_cost(monkeypatch):
+    monkeypatch.setattr(jev_mod, "TypeSafeClient", FakeClient)
+    system = jev_mod.JevSystem()
+    pred = system.predict("Send your OTP", "Unknown")
+    call = system.client.calls[0]
+    assert call["state"] == {"message": "Send your OTP"}  # an "Unknown" sender is noise, left out
+    assert call["model"] == "jev-1.14.0"
+    assert pred.is_scam is True and pred.features["asks_credentials"] == 0.95
+    assert pred.cost_usd == pytest.approx(cost_usd("jev-1.14.0", 500, 0))
+    system.predict("hi", "DBS")
+    assert system.client.calls[1]["state"] == {"message": "hi", "sender": "DBS"}
+
+
+def test_jev_sdk_error_propagates(monkeypatch):
+    from typesafe_sdk import TypeSafeError
+
+    class Boom(FakeClient):
+        def system_one(self, *a, **k):
+            raise TypeSafeError("auth failed")
+    monkeypatch.setattr(jev_mod, "TypeSafeClient", Boom)
+    with pytest.raises(TypeSafeError):  # runner records it as an error row, never a "no"
+        jev_mod.JevSystem().predict("hi", "DBS")

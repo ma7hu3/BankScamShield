@@ -37,6 +37,8 @@ GROQ_API_KEY=your_key_here
 MODEL=groq/llama-3.3-70b-versatile
 ```
 
+The evaluation harness (`evals/`) also needs `ANTHROPIC_API_KEY` for the Claude runs and `TYPESAFE_API_KEY` for Jev.
+
 Start the web app (http://127.0.0.1:5000):
 
 ```bash
