@@ -24,6 +24,11 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.7",
 ]
+eval = [
+    "matplotlib>=3.10",
+    "scikit-learn>=1.7",
+    "typesafe-sdk>=0.6.0",
+]
 
 [tool.pytest.ini_options]
 pythonpath = ["src", "."]
@@ -31,3 +36,6 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 120
+
+[tool.uv]
+default-groups = ["dev", "eval"]
