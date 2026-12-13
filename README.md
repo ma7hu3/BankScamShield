@@ -4,8 +4,6 @@
 
 A web app that checks whether an SMS or chat message is a banking scam, aimed at Singapore. Paste the message and the sender ID, and two LLM agents explain what looks wrong and what to do about it, instead of just returning "scam / not scam".
 
-<!-- TODO(Matthew): add a "My contribution" section listing what you personally designed and built. -->
-
 ## How it works
 
 ```
