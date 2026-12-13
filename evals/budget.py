@@ -11,9 +11,10 @@ class BudgetError(Exception):
 
 
 def allowed(todo_n: int, done_rows: list[dict], spent: float) -> int:
-    if not done_rows:
+    costed = [r["cost_usd"] for r in done_rows if r["cost_usd"] > 0]  # $0 error rows say nothing about price
+    if not costed:
         return min(todo_n, TRIAL_N)
-    projected = todo_n * mean(r["cost_usd"] for r in done_rows)
+    projected = todo_n * mean(costed)
     if spent + projected > CAP_USD:
         raise BudgetError(f"spent ${spent:.2f} + projected ${projected:.2f} for {todo_n} messages "
                           f"exceeds the ${CAP_USD:.2f} cap")

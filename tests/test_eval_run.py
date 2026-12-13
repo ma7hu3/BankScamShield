@@ -76,3 +76,10 @@ def test_budget_refusal_exits_2(ids):
     system = Fake(paid=True, cost=0.01)
     assert runner.run(system, "test") == 2  # 980 more at $0.01 = $9.80 > $5
     assert system.calls == 0
+
+
+def test_paid_system_reporting_zero_cost_stops_the_run(ids):
+    ids(50)
+    system = Fake(paid=True, cost=0.0)
+    assert runner.run(system, "test") == 2  # a paid call that cost nothing means the cost tracking is broken
+    assert system.calls == 1

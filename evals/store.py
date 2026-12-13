@@ -43,13 +43,17 @@ def load(system: str) -> dict[str, dict]:
 def append(system: str, msg_id: str, pred: Prediction) -> None:
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     row = {"id": msg_id, "system": system, "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"), **asdict(pred)}
-    with open(_path(system), "a", encoding="utf-8") as f:
-        f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    path = _path(system)
+    with open(path, "a+b") as f:
+        f.seek(0, 2)
+        if f.tell() and (f.seek(-1, 2), f.read(1))[1] != b"\n":  # a killed run left a partial line: end it first
+            f.write(b"\n")
+        f.write((json.dumps(row, ensure_ascii=False) + "\n").encode("utf-8"))
 
 
 def drop_errors(system: str) -> int:
     rows = list(load(system).values())
-    keep = [r for r in rows if r["error"] is None]
+    keep = [r for r in rows if r["error"] in (None, "unparseable")]  # unparseable rows were paid for: keep them
     _path(system).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in keep), encoding="utf-8")
     return len(rows) - len(keep)
 

@@ -44,7 +44,7 @@ def run(system, set_name: str, limit: int | None = None, retry_errors: bool = Fa
         except budget.BudgetError as e:
             print(f"refused: {e}")
             return 2
-        if not done:
+        if len(todo) <= budget.TRIAL_N and not any(r["cost_usd"] > 0 for r in done.values()):
             print(f"trial run: first {len(todo)} messages only")
 
     code, errors_in_row, new = 0, 0, []
@@ -59,6 +59,10 @@ def run(system, set_name: str, limit: int | None = None, retry_errors: bool = Fa
         pred = _predict(system, msg, sleep)
         if pred is None:
             print("stopped: still rate-limited after retries; rerun later to resume")
+            code = 2
+            break
+        if system.paid and pred.error is None and pred.cost_usd == 0:
+            print("stopped: a paid call reported $0, so cost tracking is broken; nothing recorded")
             code = 2
             break
         store.append(system.name, msg.id, pred)

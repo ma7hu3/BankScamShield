@@ -1,10 +1,12 @@
 from types import SimpleNamespace
 
 import pytest
+from typesafe_sdk import NoulAnswer, SystemOneResponse
+from typesafe_sdk._core.response_types import Usage
 
 from evals.data import Message
 from evals.prices import cost_usd
-from evals.systems import RateLimited, tfidf
+from evals.systems import CREW_MODELS, RateLimited, tfidf
 from evals.systems import crew as crew_mod
 from evals.systems import jev as jev_mod
 from evals.systems.jev_questions import QUESTIONS, decide
@@ -125,13 +127,15 @@ def test_jev_truth_table(overrides, expected):
 
 
 class FakeClient:
+    input_tokens = 480
+
     def __init__(self, *a, **k):
         self.calls = []
 
     def system_one(self, state, questions, model=None):
         self.calls.append({"state": state, "model": model, "questions": questions})
-        answers = {q: SimpleNamespace(noul=0.95 if q == "asks_credentials" else 0.05) for q in questions}
-        return SimpleNamespace(nouls=answers, usage=SimpleNamespace(billing_units=500, input_tokens=480))
+        answers = {q: NoulAnswer(noul=0.95 if q == "asks_credentials" else 0.05) for q in questions}
+        return SystemOneResponse(model=model, usage=Usage(input_tokens=self.input_tokens), answers=answers)
 
 
 def test_jev_predict_stores_features_and_cost(monkeypatch):
@@ -142,7 +146,7 @@ def test_jev_predict_stores_features_and_cost(monkeypatch):
     assert call["state"] == {"message": "Send your OTP"}  # an "Unknown" sender is noise, left out
     assert call["model"] == "jev-1.14.0"
     assert pred.is_scam is True and pred.features["asks_credentials"] == 0.95
-    assert pred.cost_usd == pytest.approx(cost_usd("jev-1.14.0", 500, 0))
+    assert pred.input_tokens == 480 and pred.cost_usd == pytest.approx(cost_usd("jev-1.14.0", 480, 0))
     system.predict("hi", "DBS")
     assert system.client.calls[1]["state"] == {"message": "hi", "sender": "DBS"}
 
@@ -156,3 +160,21 @@ def test_jev_sdk_error_propagates(monkeypatch):
     monkeypatch.setattr(jev_mod, "TypeSafeClient", Boom)
     with pytest.raises(TypeSafeError):  # runner records it as an error row, never a "no"
         jev_mod.JevSystem().predict("hi", "DBS")
+
+
+def test_jev_unreported_usage_is_estimated_not_zero(monkeypatch):
+    class NoUsage(FakeClient):
+        input_tokens = None
+    monkeypatch.setattr(jev_mod, "TypeSafeClient", NoUsage)
+    pred = jev_mod.JevSystem().predict("Send your OTP now", "Unknown")
+    assert pred.input_tokens > 0 and pred.cost_usd > 0
+
+
+@pytest.mark.parametrize("name", list(CREW_MODELS))
+def test_crew_builds_for_every_model(name, monkeypatch):
+    # Offline: building the crew must not fail for lack of a provider package.
+    for key in ("ANTHROPIC_API_KEY", "GROQ_API_KEY"):
+        monkeypatch.setenv(key, "dummy")
+    monkeypatch.setenv("MODEL", CREW_MODELS[name][0])
+    from bankscammerscanner.crew import BankScamShieldCrew
+    assert BankScamShieldCrew().crew().agents
