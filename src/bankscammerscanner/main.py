@@ -1,4 +1,3 @@
-#!/usr/bin/env python
 import warnings
 
 # Note: Ensure the import matches your actual project folder name
